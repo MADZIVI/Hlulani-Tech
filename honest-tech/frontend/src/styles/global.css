@@ -1,0 +1,80 @@
+/* ===========================================================
+   Honest Tech — design tokens
+   A diagnostic / control-room aesthetic: near-black canvas,
+   a signature "signal teal" for healthy/active states, amber
+   for warnings, coral-red for errors. Data reads in monospace,
+   everything else in a technical grotesk.
+   =========================================================== */
+:root {
+  --ht-bg: #0a0d10;
+  --ht-panel: #12161b;
+  --ht-panel-raised: #171c22;
+  --ht-border: #232a32;
+  --ht-border-soft: #1a2027;
+
+  --ht-text: #e7edf1;
+  --ht-text-dim: #8b98a3;
+  --ht-text-faint: #566270;
+
+  --ht-signal: #2dd4bf;      /* signature teal - healthy / active */
+  --ht-signal-dim: #1a4d47;
+  --ht-warn: #f5a623;        /* amber - caution */
+  --ht-error: #ef5350;       /* coral - error */
+  --ht-info: #5b8def;        /* blue - informational */
+
+  --ht-font-display: "Space Grotesk", "Inter", sans-serif;
+  --ht-font-body: "Inter", -apple-system, sans-serif;
+  --ht-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ht-radius: 10px;
+  --ht-radius-sm: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ht-bg);
+  color: var(--ht-text);
+  font-family: var(--ht-font-body);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(45, 212, 191, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 100%, rgba(91, 141, 239, 0.05), transparent 45%);
+}
+
+a { color: inherit; }
+
+button { font-family: inherit; }
+
+::selection { background: var(--ht-signal-dim); color: var(--ht-text); }
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid var(--ht-signal);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ht-bg); }
+::-webkit-scrollbar-thumb { background: var(--ht-border); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ht-signal-dim); }
+
+.mono { font-family: var(--ht-font-mono); }
+
+@keyframes ht-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes ht-scan {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -200; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
